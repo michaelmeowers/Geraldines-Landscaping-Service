@@ -1,0 +1,63 @@
+
+start
+   Declarations
+      InputFile geraldineFile
+      InputFile gerardFile
+      OutputFile mergedFile
+
+      num gdCustNum
+      string gdLastName
+      string gdAddress
+      num gdArea
+
+      num grCustNum
+      string grLastName
+      string grAddress
+      num grArea
+
+      num HIGH_NUM = 999999
+
+   housekeeping()
+   mergeFiles()
+   finishUp()
+stop
+
+housekeeping()
+   open geraldineFile "GeraldinesCustomers.dat"
+   open gerardFile "GerardsCustomers.dat"
+   open mergedFile "MergedCustomers.dat"
+   readGeraldine()
+   readGerard()
+return
+
+readGeraldine()
+   input gdCustNum, gdLastName, gdAddress, gdArea from geraldineFile
+   if eof then
+      gdCustNum = HIGH_NUM
+   endif
+return
+
+readGerard()
+   input grCustNum, grLastName, grAddress, grArea from gerardFile
+   if eof then
+      grCustNum = HIGH_NUM
+   endif
+return
+
+mergeFiles()
+   while gdCustNum < HIGH_NUM OR grCustNum < HIGH_NUM
+      if gdCustNum < grCustNum then
+         output gdCustNum, gdLastName, gdAddress, gdArea to mergedFile
+         readGeraldine()
+      else
+         output grCustNum, grLastName, grAddress, grArea to mergedFile
+         readGerard()
+      endif
+   endwhile
+return
+
+finishUp()
+   close geraldineFile
+   close gerardFile
+   close mergedFile
+return
